@@ -11,7 +11,8 @@ class User < ActiveRecord::Base
   has_many :friendships
 
   def serialize
-    self.attributes.merge friend_count: self.friendships.count, load_friend: self.load_friend
+    self.attributes.merge friend_count: self.friendships.count,
+      load_friend: self.load_friend
   end
 end
 
