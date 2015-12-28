@@ -38,6 +38,7 @@ In your view
 ```HTML+erb
 You have <span <%= listener_attrs(@user, :friend_count) %> >
   <%= @user.friendships.count %></span> friendships
+
 <section id="friendship_list">
   <%= render partial: '/friendships/show_wrapper', collection: @user.friendships %>
 </section>
