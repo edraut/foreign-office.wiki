@@ -23,9 +23,9 @@ class AddFriend
 
   def call
     @friendship = Friendship.create(initiator: @initiator, friend: @new_friend)
-    @recipient.load_friendship @friendship
+    @recipient.load_friendship = @friendship
     @recipient.broadcast_change
-    @new_friend.load_friendship @friendship
+    @new_friend.load_friendship = @friendship
     @new_friend.broadcast_change
     @friendship
   end
