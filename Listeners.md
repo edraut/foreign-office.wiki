@@ -1,7 +1,7 @@
 ## Example
 
 ```HTML+erb
-<span <%= listener_attrs(@user, :friend_count) %>> <%= @user.friend_count %> </span>
+<span <%= listener_attrs @user, :friend_count %>> <%= @user.friend_count %> </span>
 ```
 
 ## Options
@@ -33,7 +33,7 @@ In the above example, we assume that some other AJAX request has initiated a lon
 If this option is set on a link, the broadcast value will replace the href of the link, and the link will be clicked. This works for both full-page loader links and AJAX links. This allows you to employ custom AJAX link behaviors based on broadcast state. For example, [Thin Man](https://github.com/edraut/thin-man/wiki) links offer options for placement of the result (append, prepend, before, after, etc.), placement target, progress indicator, error target, etc.
 
 ```HTML+erb
-<a listener_attrs(transaction, :load_history, trigger: true),
-  ajax_link_attrs('#history_list', insert_method: 'prepend') ></a>
+<a <%= listener_attrs transaction, :load_history, trigger: true %>
+  <%= ajax_link_attrs '#history_list', insert_method: 'prepend' %> ></a>
 ```
 
