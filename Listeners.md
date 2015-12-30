@@ -21,7 +21,8 @@ In the example above, we want to reveal or hide the link to publish an article b
 If this option is set to a URL, when the broadcast value is truthy, the DOM element's HTML will be replaced with the response from the ajax request to the URL.
 
 ```HTML+erb
-<section <%= listener_attrs(report, :load_results, endpoint: results_report_path(report)) %> >
+<section <%= listener_attrs report, :load_results,
+               endpoint: results_report_path(report) %> >
 </section>
 ```
 
