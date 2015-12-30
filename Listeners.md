@@ -37,3 +37,4 @@ If this option is set on a link, the broadcast value will replace the href of th
   <%= ajax_link_attrs '#history_list', insert_method: 'prepend' %> ></a>
 ```
 
+The example above uses [Thin Man](https://github.com/edraut/thin-man/wiki) to create an AJAX link that prepends it's result to the DOM element with the id `history_list`. The URL for the AJAX link is provided on the `load_history` attribute when Foreign Office broadcasts the transaction object. The link is executed upon broadcast to load the latest history item. In this example we assume the user took some action on the transaction which initiated some side effect like an email being sent. The history list will load the summary of the email notification after the background job finishes sending and broadcasts the URL to load the summary.
