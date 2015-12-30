@@ -7,7 +7,7 @@
 ## Options
 
 #### reveal_hide
-If this option is set to `true`, The DOM element will toggle between hidden and shown based on the value of the broadcast attribute. A javascript falsy value, the string `'false'`, or the string `'hide'` will cause the element to be hidden, other values will cause it to be revealed.
+If this option is set to `true`, the DOM element will toggle between hidden and shown based on the value of the broadcast attribute. A javascript falsy value, the string `'false'`, or the string `'hide'` will cause the element to be hidden, other values will cause it to be revealed.
 
 ```HTML+erb
 <%= link_to 'Publish', publish_article_path(article),
@@ -15,3 +15,22 @@ If this option is set to `true`, The DOM element will toggle between hidden and 
 ```
 
 In the example above, we want to reveal or hide the link to publish an article based on real-time changes in the publishability of the article. If the `article.publishable` is true, then the link will be revealed. If `article.publishable` is false, the article will be hidden. Presumably such changes occur due to AJAX requests from other parts of the page, or even possibly from actions of other users collaborating on the article in real time.
+
+#### endpoint
+
+If this option is set to a URL, when the broadcast value is truthy, the DOM element's HTML will be replaced with the response from the ajax request to the URL.
+
+```HTML+erb
+<section <%= listener_attrs(report, :load_results, endpoint: results_report_path(report)) %> ></section>
+```
+
+In the above example, we assume that some other AJAX request has initiated a long-running background job to calculate results for a report. When the job is done, it broadcasts the report object with load_results set to true, and the listener will obtain the results via AJAX at the URL provided.
+
+#### trigger
+
+If this option is set on a link, the broadcast value will replace the href of the link, and the link will be clicked. This works for both full-page loader links and AJAX links. This allows you to employ custom AJAX link behaviors based on broadcast state. For example, [Thin Man](https://github.com/edraut/thin-man/wiki) links offer options for placement of the result (append, prepend, before, after, etc.), placement target, progress indicator, error target, etc.
+
+```HTML+erb
+<a listener_attrs(transaction, :load_history, trigger: true), ajax_link_attrs('#history_list', insert_method: 'prepend') ></a>
+```
+
