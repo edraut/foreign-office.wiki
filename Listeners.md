@@ -6,7 +6,7 @@
 
 ## Options
 
-### reveal_hide
+#### reveal_hide
 If this option is set to `true`, The DOM element will toggle between hidden and shown based on the value of the broadcast attribute. A javascript falsy value, the string `'false'`, or the string `'hide'` will cause the element to be hidden, other values will cause it to be revealed.
 
 ```HTML+erb
