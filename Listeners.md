@@ -3,6 +3,12 @@
 ```HTML+erb
 <span <%= listener_attrs @user, :friend_count %>> <%= @user.friend_count %> </span>
 ```
+The default behavior is to replace the contents of the DOM element with the value of the attribute in the broadcast.
+
+#### Element-Specific Behavior
+`img` - If the element is an image tag, the broadcast value must be a URL to a new image replacing the old one.
+`input[type="checkbox"]` - If the element is a checkbox, its 'checked' attribute will be set to the broadcast value.
+`select` - If the element is a select, its value will be changed to match the broadcast value.
 
 ## Options
 
