@@ -33,7 +33,7 @@ end
 ```
 
 In your view
-```HTML+erb
+```HTML+ERB
 <span <%= listener_attrs(@user, :friend_count)> > <%= @user.friend_count %> </span>
 <section id="friendship_list">
   <%= render partial: '/friendships/show_wrapper', collection: @user.friendships %>
