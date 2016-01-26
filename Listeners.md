@@ -12,6 +12,8 @@ The default behavior is to replace the contents of the DOM element with the valu
 
 `select` - If the element is a select, its value will be changed to match the broadcast value.
 
+`progress` - HTML progress elements will have their value changed to match the broadcast value.
+
 ## Options
 
 #### reveal_hide
