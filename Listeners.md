@@ -44,7 +44,7 @@ If this option is set on a link, the broadcast will control triggering the link.
 
 `true` If the broadcast value is `true` or `'true'`, the link will be clicked.
 
-`url` If the broadcast value is a string other than `'true'` or `'false'`, the string must be an href. It will replace the href of the link, and the link will be clicked.
+`href` If the broadcast value is a string other than `'true'` or `'false'`, the string must be an href. It will replace the href of the link, and the link will be clicked.
 
 `false` If the broadcast value is `'false'`, or results in a javascript `null` or `false`, no action will be taken.
 
