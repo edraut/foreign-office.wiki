@@ -42,15 +42,15 @@ In the above example, we assume that some other AJAX request has initiated a lon
 
 If this option is set on a link, the broadcast will control triggering the link.
 
-__true__
+true
 
 If the broadcast value is `true` or `'true'`, the link will be clicked.
 
-__url__
+url
 
 If the broadcast value is a string other than `'true'` or '`false`', the value will replace the href of the link, and the link will be clicked.
 
-__false__
+false
 
 If the broadcast value is `'false'`, or results in a javascript `null` or `false`, no action will be taken.
 
