@@ -40,7 +40,7 @@ In the above example, we assume that some other AJAX request has initiated a lon
 
 #### trigger
 
-If this option is set on a link, the broadcast will control triggering the link.
+If this option is set to `true` on a link, the broadcast will control triggering the link. Here are the behaviors based on the _broadcast value_. nb. the value of the trigger option itself should always just be `true`.
 
 `true` If the broadcast value is `true` or `'true'`, the link will be clicked.
 
