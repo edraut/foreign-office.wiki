@@ -40,7 +40,21 @@ In the above example, we assume that some other AJAX request has initiated a lon
 
 #### trigger
 
-If this option is set on a link, the broadcast value will replace the href of the link, and the link will be clicked. This works for both full-page loader links and AJAX links. This allows you to employ custom AJAX link behaviors based on broadcast state. For example, [Thin Man](https://github.com/edraut/thin-man/wiki) links offer options for placement of the result (append, prepend, before, after, etc.), placement target, progress indicator, error target, etc.
+If this option is set on a link, the broadcast will control triggering the link.
+
+__true__
+
+If the broadcast value is `true` or `'true'`, the link will be clicked.
+
+__url__
+
+If the broadcast value is a string other than `'true'` or '`false`', the value will replace the href of the link, and the link will be clicked.
+
+__false__
+
+If the broadcast value is `'false'`, or results in a javascript `null` or `false`, no action will be taken.
+
+The trigger option works for both full-page-loading links and AJAX links. This allows you to employ custom AJAX link behaviors based on broadcast state. For example, [Thin Man](https://github.com/edraut/thin-man/wiki) links offer options for placement of the result (append, prepend, before, after, etc.), placement target, progress indicator, error target, etc.
 
 ```HTML+erb
 <a <%= listener_attrs transaction, :load_history, trigger: true %>
