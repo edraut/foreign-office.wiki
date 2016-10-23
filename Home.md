@@ -50,7 +50,7 @@ Add a message bus:
 ```ruby
 gem 'pubnub'
 ```
-Pusher is also an option. Integrating your own message bus is fairly straightforward, you need a class that responds to `publish` and `config`, then you pass is as the `klass` as in the config example below. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
+Pusher is also an option. Integrating your own message bus is fairly straightforward, you need a class that responds to `publish` and `config`, then you pass is as the `klass` as in the config example below. Other keys in the bus config will be passed to your classes config method. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
 
 Here's an example of connecting a Pubnub account to Foreign Office:
 ```ruby
