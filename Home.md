@@ -50,7 +50,7 @@ Add a message bus:
 ```ruby
 gem 'pubnub'
 ```
-Pusher is also an option. Creating your own message bus is fairly straightforward, you can use the Pubnub bus class as an example. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
+Pusher is also an option. Integrating your own message bus is fairly straightforward, you can use the Pubnub bus class as an example. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
 
 Here's an example of connecting a Pubnub account to Foreign Office:
 ```ruby
