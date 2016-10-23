@@ -46,7 +46,7 @@ You have <span <%= listener_attrs(@user, :friend_count) %> >
 
 ## Configure It
 
-Add a message bus:
+Add a message bus to your gemfile:
 ```ruby
 gem 'pubnub'
 ```
@@ -64,3 +64,9 @@ ForeignOffice.config({
 })
 ```
  Naturally you must set the keys in your environment for this to work.
+
+Connect the Foreign Office javascript in your application.js:
+
+```javascript
+//= require foreign_office
+```
