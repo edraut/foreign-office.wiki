@@ -46,13 +46,15 @@ You have <span <%= listener_attrs(@user, :friend_count) %> >
 
 ## Configure It
 
+### Server Publishing configuration
+
 Add a message bus to your gemfile:
 ```ruby
 gem 'pubnub'
 ```
 Pusher is also an option. Integrating your own message bus is fairly straightforward, you need a class that responds to `publish` and `config`, then you pass is as the `klass` as in the config example below. Other keys in the bus config will be passed to your classes config method. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
 
-Here's an example of connecting a Pubnub account to Foreign Office:
+Here's an example of connecting a Pubnub account to Foreign Office. You can put this in config/initializers:
 ```ruby
 ForeignOffice.config({
   bus: {
@@ -65,8 +67,31 @@ ForeignOffice.config({
 ```
  Naturally you must set the keys in your environment for this to work.
 
+### Configure Client Subscriptions
+
 Connect the Foreign Office javascript in your application.js:
 
 ```javascript
 //= require foreign_office
+$(document).ready(function(){
+  pubnub_publish_key = $("[data-pubnub-publish-key]").data('pubnub-publish-key')
+  pubnub_subscribe_key = $("[data-pubnub-subscribe-key]").data('pubnub-subscribe-key')
+  foreign_office.config({
+    bus_name: 'PubnubBus',
+    publish_key: pubnub_publish_key,
+    subscribe_key: pubnub_subscribe_key,
+    ssl: true,
+    disconnect_alert: 'You seem to have lost the server connection. Please check your internet connection. Thanks, -The Foreign Office.',
+    reconnect_alert: 'Your connection to the site has been restored. All site info should now be available. Thanks, -The Foreign Office.'
+  });
+  foreign_office.bind_listeners()
+
+})
+```
+
+And in your document <head> tag:
+
+```HTML
+  <%= javascript_include_tag '//cdn.pubnub.com/pubnub-3.7.1.min.js' %>
+  <meta name="foreign_office:config" data-pubnub-publish-key="<%= ENV['PUBNUB_PUBLISH_KEY']%>" data-pubnub-subscribe-key="<%= ENV['PUBNUB_SUBSCRIBE_KEY']%>">
 ```
