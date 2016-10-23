@@ -63,3 +63,4 @@ ForeignOffice.config({
   }
 })
 ```
+ Naturally you must set the keys in your environment for this to work.
