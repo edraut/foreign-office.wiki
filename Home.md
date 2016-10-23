@@ -43,3 +43,23 @@ You have <span <%= listener_attrs(@user, :friend_count) %> >
   <%= render partial: '/friendships/show_wrapper', collection: @user.friendships %>
 </section>
 ```
+
+## Configure It
+
+Add a message bus:
+```ruby
+gem 'pubnub'
+```
+Pusher is also an option. Creating your own message bus is fairly straightforward, you can use the Pubnub bus class as an example. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
+
+Here's an example of connecting a Pubnub account to Foreign Office:
+```ruby
+ForeignOffice.config({
+  bus: {
+    klass: ForeignOffice::Busses::PubnubBus,
+    publish_key:   ENV['PUBNUB_PUBLISH_KEY'],
+    subscribe_key: ENV['PUBNUB_SUBSCRIBE_KEY'],
+    secret_key:    ENV['PUBNUB_SECRET_KEY']
+  }
+})
+```
