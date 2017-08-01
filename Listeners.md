@@ -56,3 +56,13 @@ The trigger option works for both full-page-loading links and AJAX links. This a
 ```
 
 The example above uses [Thin Man](https://github.com/edraut/thin-man/wiki) to create an AJAX link that prepends it's result to the DOM element with the id `history_list`. The URL for the AJAX link is provided on the `load_history` attribute when Foreign Office broadcasts the transaction object. The link is executed upon broadcast to load the latest history item. In this example we assume the user took some action on the transaction which initiated some side effect like an email being sent. The history list will load the summary of the email notification after the background job finishes sending and broadcasts the URL to load the summary.
+
+#### delete
+
+`true` If the broadcast value is `true` or `'true'`, the element will be removed from the DOM.
+
+```HTML+erb
+<section <%= listener_attrs transaction, :remove_view, delete: true %> >
+  ...some content to be removed when some remote system tells us to...
+</section>
+```
