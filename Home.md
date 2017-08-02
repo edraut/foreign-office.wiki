@@ -1,6 +1,7 @@
 Foreign Office is a client push library for Rails. It allows you to have side effects on your client while keeping all business logic on your servers.
 
 __Broadcasters and Listeners__
+
 Foreign Office consists of broadcasters, usually service models that you create to broadcast state from models on the server, and listeners, which allow you to receive content or execute common behaviors on the client based on the state that is broadcast by the server.
 
 ## Use It
