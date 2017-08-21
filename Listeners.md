@@ -17,7 +17,9 @@ The default behavior is to replace the contents of the DOM element with the valu
 ## Variants
 
 `listener_attrs_raw(channel, key, <named params>)` - Build your own custom channel name, other options are all the same.
+
 `listener_hash(object, key, <named params>)` - Same options as `listener_attrs`, but builds a hash instead of a data attribute string
+
 `listener_hash_raw(channel, key, <named params>) - Same as `listener_attrs_raw` but builds a hash instead of a data attribute string
 
 ## Options
