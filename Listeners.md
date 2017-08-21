@@ -22,7 +22,7 @@ The default behavior is to replace the contents of the DOM element with the valu
 
 `listener_hash_raw(channel, key, <named params>) - Same as `listener_attrs_raw` but builds a hash instead of a data attribute string
 
-## Options
+## Named Params
 
 #### reveal_hide
 If this option is set to `true`, the DOM element will toggle between hidden and shown based on the value of the broadcast attribute. A javascript falsy value, the string `'false'`, or the string `'hide'` will cause the element to be hidden, other values will cause it to be revealed.
