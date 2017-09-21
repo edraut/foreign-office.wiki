@@ -52,18 +52,18 @@ You have <span <%= listener_attrs(@user, :friend_count) %> >
 
 Add a message bus to your gemfile:
 ```ruby
-gem 'pubnub'
+gem 'pusher'
 ```
-Pusher is also an option. Integrating your own message bus is fairly straightforward, you need a class that responds to `publish` and `config`, then you pass is as the `klass` as in the config example below. Other keys in the bus config will be passed to your classes config method. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
+Pubnub is also an option. Integrating your own message bus is fairly straightforward, you need a class that responds to `publish` and `config`, then you pass is as the `klass` as in the config example below. Other keys in the bus config will be passed to your classes config method. Contact us if you have questions or want to add another SaaS message bus as a default option in Foreign Office.
 
-Here's an example of connecting a Pubnub account to Foreign Office. You can put this in config/initializers:
+Here's an example of connecting a Pusher account to Foreign Office. You can put this in config/initializers:
 ```ruby
+Pusher.app_id = ENV['PUSHER_APP_ID']
+Pusher.key = ENV['PUSHER_KEY']
+Pusher.secret = ENV['PUSHER_SECRET']
 ForeignOffice.config({
   bus: {
-    klass: ForeignOffice::Busses::PubnubBus,
-    publish_key:   ENV['PUBNUB_PUBLISH_KEY'],
-    subscribe_key: ENV['PUBNUB_SUBSCRIBE_KEY'],
-    secret_key:    ENV['PUBNUB_SECRET_KEY']
+    klass: ForeignOffice::Busses::PusherBus
   }
 })
 ```
@@ -71,24 +71,15 @@ ForeignOffice.config({
 
 ### Configure Client Subscriptions
 
-Connect the Foreign Office javascript in your application.js:
+Connect the Foreign Office javascript in a javascript erb file:
 
 ```javascript
-//= require foreign_office
-$(document).ready(function(){
-  pubnub_publish_key = $("[data-pubnub-publish-key]").data('pubnub-publish-key')
-  pubnub_subscribe_key = $("[data-pubnub-subscribe-key]").data('pubnub-subscribe-key')
-  foreign_office.config({
-    bus_name: 'PubnubBus',
-    publish_key: pubnub_publish_key,
-    subscribe_key: pubnub_subscribe_key,
-    ssl: true,
-    disconnect_alert: 'You seem to have lost the server connection. Please check your internet connection. Thanks, -The Foreign Office.',
-    reconnect_alert: 'Your connection to the site has been restored. All site info should now be available. Thanks, -The Foreign Office.'
-  });
-  foreign_office.bind_listeners()
-
-})
+foreign_office.config({
+  bus_name: 'PusherBus',
+  key: '<%= Pusher.key %>',
+  encrypted: true
+});
+foreign_office.bind_listeners()
 ```
 
 And in your document <head> tag:
