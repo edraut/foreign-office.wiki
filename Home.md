@@ -85,8 +85,5 @@ foreign_office.bind_listeners()
 And in your document <head> tag:
 
 ```HTML
-  <%= javascript_include_tag '//cdn.pubnub.com/pubnub-3.16.4.min.js' %>
-  <meta name="foreign_office:config" data-pubnub-publish-key="<%= ENV['PUBNUB_PUBLISH_KEY']%>" data-pubnub-subscribe-key="<%= ENV['PUBNUB_SUBSCRIBE_KEY']%>">
+  <%= javascript_include_tag "//js.pusher.com/4.1/pusher.min.js" %>
 ```
-
-You should use the latest pubnub javascript available from the Pubnub CDN, the above is merely for example.
