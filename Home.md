@@ -11,6 +11,7 @@ Let's say you add friendships via an ajax call, and the ajax response uses the [
 In your model
 ```ruby
 class User < ActiveRecord::Base
+  include ForeignOffice::Broadcaster
   has_many :friendships
 
   def serialize
